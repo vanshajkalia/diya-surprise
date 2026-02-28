@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Diyaaa 🌙</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:black;
+    font-family:Segoe UI, sans-serif;
+    color:white;
+    text-align:center;
+}
+
+/* Galaxy background */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url('https://i.imgur.com/9a5sYwG.png');
+    background-size:cover;
+    opacity:0.3;
+    z-index:-1;
+}
+
+#passwordScreen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:black;
+}
+
+input{
+    padding:12px;
+    border-radius:25px;
+    border:none;
+    margin:10px;
+    text-align:center;
+    font-size:16px;
+}
+
+button{
+    padding:12px;
+    width:80%;
+    max-width:250px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    background:#ff4b8b;
+    color:white;
+}
+
+.container{
+    display:none;
+    padding:20px;
+    max-width:400px;
+    margin:auto;
+}
+
+.glow{
+    color:#ff4b8b;
+    text-shadow:0 0 15px #ff4b8b;
+}
+
+.slideshow{
+    width:100%;
+    border-radius:15px;
+    opacity:0;
+    transition:opacity 1s ease, transform 4s ease;
+}
+
+.slideshow.active{
+    opacity:1;
+    transform:scale(1.05);
+}
+
+.caption{
+    margin-top:10px;
+    color:#ff4b8b;
+}
+
+.timer{
+    margin-top:15px;
+    color:#ff4b8b;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="passwordScreen">
+    <h2>Enter the secret word 💖</h2>
+    <input type="text" id="pass" placeholder="Hint: her name" autocapitalize="off">
+<button onclick="checkPass()">Unlock 💕</button>
+</div>
+
+<div class="container" id="mainContent">
+
+    <h1>Hey <span class="glow">Diyaaa</span> 💕</h1>
+    <p>From 20 February 2026… everything changed ✨</p>
+
+    <img id="slide" class="slideshow active" src="photo1.jpeg">
+
+    <div class="caption" id="caption"></div>
+    <div class="timer" id="since"></div>
+
+    <p><b>Will you continue this beautiful story with me? 💖</b></p>
+    <button onclick="yes()">Yes 💍</button>
+
+</div>
+
+<script>
+
+/* PASSWORD FIX */
+function checkPass() {
+    var input = document.getElementById("pass").value;
+    input = input.replace(/\s/g, "").toLowerCase();
+
+    if (input === "diyaaa") {
+        document.getElementById("passwordScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+    } else {
+        alert("Wrong password 💖 Try again");
+    }
+}
+
+/* SLIDESHOW */
+let images=["photo1.jpeg","photo2.jpeg","photo3.jpeg"];
+let captions=[
+"The day we met ❤️",
+"Your smile changed my world ✨",
+"Every moment with you feels magical 💕"
+];
+
+let index=0;
+let slide=document.getElementById("slide");
+let caption=document.getElementById("caption");
+
+caption.innerHTML=captions[0];
+
+setInterval(function(){
+    slide.classList.remove("active");
+    setTimeout(function(){
+        index=(index+1)%images.length;
+        slide.src=images[index];
+        caption.innerHTML=captions[index];
+        slide.classList.add("active");
+    },500);
+},3500);
+
+/* TIME SINCE 20 FEB 2026 */
+let meetDate=new Date("Feb 20, 2026 00:00:00").getTime();
+
+setInterval(function(){
+    let now=new Date().getTime();
+    let distance=now-meetDate;
+
+    let days=Math.floor(distance/(1000*60*60*24));
+    let hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    let minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+
+    document.getElementById("since").innerHTML=
+    "It has been ❤️<br>"+days+" Days "+hours+" Hours "+minutes+" Minutes";
+},1000);
+
+/* YES BUTTON */
+function yes(){
+    document.body.innerHTML=
+    "<div style='padding:40px;'><h1 class='glow'>Our Love Story Begins 💖</h1><p>I promise to always respect and support you.</p></div>";
+}
+
+</script>
+
+</body>
+</html>
